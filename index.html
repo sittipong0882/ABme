@@ -1,0 +1,3575 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KET | DIGITAL IDENTITY</title>
+    <meta
+      name="description"
+      content="KET | DIGITAL IDENTITY — Professional Futuristic Personal Portfolio"
+    />
+    <meta name="theme-color" content="#070B14" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23070B14'/><text x='50' y='68' font-size='56' font-family='Inter,sans-serif' font-weight='800' text-anchor='middle' fill='%2300D9FF'>K</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <style>
+      :root {
+        --bg: #070b14;
+        --bg-2: #0d1422;
+        --card: #111b2b;
+        --card-2: #0f1827;
+        --accent: #00d9ff;
+        --accent-2: #377dff;
+        --text: #f4f7fb;
+        --muted: #8a99ac;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --danger: #ff4d6d;
+        --success: #22e5a3;
+        --warn: #ffb347;
+        --radius: 16px;
+        --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+        --nav-h: 72px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--nav-h) + 16px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", "Kanit", sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        font-size: 15px;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -2;
+        background-image:
+          linear-gradient(rgba(0, 217, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 217, 255, 0.035) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(
+          ellipse 90% 70% at 50% 0%,
+          #000 30%,
+          transparent 75%
+        );
+        mask-image: radial-gradient(
+          ellipse 90% 70% at 50% 0%,
+          #000 30%,
+          transparent 75%
+        );
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background:
+          radial-gradient(
+            900px 500px at 85% -10%,
+            rgba(55, 125, 255, 0.14),
+            transparent 60%
+          ),
+          radial-gradient(
+            700px 500px at 10% 10%,
+            rgba(0, 217, 255, 0.09),
+            transparent 55%
+          );
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Kanit", "Inter", sans-serif;
+        font-weight: 600;
+        line-height: 1.25;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      .hidden {
+        display: none !important;
+      }
+      ::selection {
+        background: rgba(0, 217, 255, 0.3);
+        color: #fff;
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--accent-2), var(--accent));
+        border-radius: 8px;
+      }
+      .container {
+        width: min(1200px, 92%);
+        margin-inline: auto;
+      }
+      .section {
+        padding: 96px 0;
+        position: relative;
+      }
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 48px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(0, 217, 255, 0.08);
+        border: 1px solid rgba(0, 217, 255, 0.25);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .eyebrow i {
+        width: 14px;
+        height: 14px;
+      }
+      .section-title {
+        font-size: clamp(28px, 3.6vw, 44px);
+        margin-top: 16px;
+        letter-spacing: -0.01em;
+      }
+      .section-title .accent {
+        color: var(--accent);
+      }
+      .section-desc {
+        color: var(--muted);
+        margin-top: 14px;
+        font-size: 15.5px;
+        max-width: 640px;
+      }
+      .grid {
+        display: grid;
+        gap: 22px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      @media (max-width: 980px) {
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+      }
+      .site-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--nav-h);
+        z-index: 90;
+        background: rgba(7, 11, 20, 0.7);
+        backdrop-filter: blur(14px) saturate(140%);
+        border-bottom: 1px solid transparent;
+        transition: 0.3s;
+      }
+      .site-nav.scrolled {
+        border-bottom-color: var(--border);
+        background: rgba(7, 11, 20, 0.92);
+      }
+      .nav-inner {
+        max-width: 1240px;
+        margin: auto;
+        height: 100%;
+        padding: 0 4%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: 0.08em;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .brand::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+        margin-right: 10px;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+      .nav-links {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+      .nav-links a {
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 500;
+        padding: 10px 14px;
+        border-radius: 10px;
+        transition: 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        align-items: center;
+        justify-content: center;
+      }
+      @media (max-width: 900px) {
+        .nav-links {
+          position: fixed;
+          top: var(--nav-h);
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: var(--bg-2);
+          border-bottom: 1px solid var(--border);
+          padding: 16px;
+          gap: 4px;
+          transform: translateY(-120%);
+          transition: 0.3s;
+        }
+        .nav-links.open {
+          transform: translateY(0);
+        }
+        .nav-links a {
+          width: 100%;
+          padding: 12px 14px;
+          font-size: 14px;
+        }
+        .nav-toggle {
+          display: inline-flex;
+        }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        transition: 0.25s;
+        white-space: nowrap;
+        font-family: "Kanit", sans-serif;
+      }
+      .btn i {
+        width: 16px;
+        height: 16px;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        color: #03121a;
+        box-shadow: 0 10px 24px -10px rgba(0, 217, 255, 0.7);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px -10px rgba(0, 217, 255, 0.9);
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: var(--border);
+        color: var(--text);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: var(--border-strong);
+      }
+      .btn-outline {
+        background: transparent;
+        border-color: rgba(0, 217, 255, 0.4);
+        color: var(--accent);
+      }
+      .btn-outline:hover {
+        background: rgba(0, 217, 255, 0.08);
+      }
+      .btn-danger {
+        background: rgba(255, 77, 109, 0.12);
+        border-color: rgba(255, 77, 109, 0.35);
+        color: var(--danger);
+      }
+      .btn-sm {
+        height: 34px;
+        padding: 0 14px;
+        font-size: 12.5px;
+        border-radius: 9px;
+      }
+      .btn-sm i {
+        width: 14px;
+        height: 14px;
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none !important;
+      }
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        backdrop-filter: blur(8px);
+        transition: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+      .card:hover {
+        border-color: rgba(0, 217, 255, 0.35);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+      }
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: var(--nav-h);
+        position: relative;
+      }
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 60px;
+        align-items: center;
+        width: 100%;
+      }
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 40px;
+        }
+      }
+      .hero-name {
+        font-size: clamp(38px, 5.4vw, 68px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-top: 20px;
+        line-height: 1.05;
+      }
+      .hero-name .accent {
+        color: var(--accent);
+      }
+      .hero-role {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(0, 217, 255, 0.08);
+        border: 1px solid rgba(0, 217, 255, 0.25);
+        color: var(--accent);
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+      .hero-tagline {
+        color: var(--muted);
+        font-size: 16px;
+        margin-top: 22px;
+        max-width: 560px;
+        line-height: 1.8;
+      }
+      @media (max-width: 900px) {
+        .hero-tagline {
+          margin-inline: auto;
+        }
+      }
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        margin-top: 34px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 900px) {
+        .hero-actions {
+          justify-content: center;
+        }
+      }
+      .hero-visual {
+        display: flex;
+        justify-content: center;
+      }
+      .avatar-frame {
+        width: min(380px, 78vw);
+        aspect-ratio: 1;
+        border-radius: 28px;
+        position: relative;
+        padding: 6px;
+        background: linear-gradient(
+          135deg,
+          var(--accent),
+          var(--accent-2),
+          transparent
+        );
+        box-shadow: 0 0 80px -20px rgba(0, 217, 255, 0.5);
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
+      }
+      .avatar-frame img,
+      .avatar-frame .avatar-placeholder {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 22px;
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 64px;
+        font-weight: 800;
+      }
+      .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .scroll-indicator .line {
+        width: 1px;
+        height: 48px;
+        background: linear-gradient(var(--accent), transparent);
+        animation: scrollPulse 2s infinite;
+      }
+      @keyframes scrollPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: scaleY(0.6);
+        }
+        50% {
+          opacity: 1;
+          transform: scaleY(1);
+        }
+      }
+      .timeline {
+        position: relative;
+        padding-left: 36px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 9px;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: linear-gradient(
+          var(--accent),
+          var(--accent-2),
+          transparent
+        );
+      }
+      .tl-item {
+        position: relative;
+        margin-bottom: 32px;
+      }
+      .tl-item::before {
+        content: "";
+        position: absolute;
+        left: -32px;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 2px solid var(--accent);
+        box-shadow: 0 0 12px rgba(0, 217, 255, 0.7);
+      }
+      .tl-date {
+        font-size: 12px;
+        color: var(--accent);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      .tl-title {
+        font-size: 18px;
+        margin-top: 6px;
+        color: var(--text);
+      }
+      .tl-sub {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin-top: 4px;
+      }
+      .tl-desc {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 10px;
+        line-height: 1.7;
+      }
+      .skill-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .skill-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 217, 255, 0.18),
+          rgba(55, 125, 255, 0.18)
+        );
+        border: 1px solid rgba(0, 217, 255, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+      }
+      .skill-icon i {
+        width: 20px;
+        height: 20px;
+      }
+      .skill-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .skill-cat {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        margin-top: 2px;
+      }
+      .skill-bar {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 99px;
+        overflow: hidden;
+        margin-top: 14px;
+      }
+      .skill-bar > span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent-2), var(--accent));
+        border-radius: 99px;
+      }
+      .skill-level {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .skill-desc {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 12px;
+      }
+      .gallery-card {
+        padding: 0;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .gallery-cover {
+        aspect-ratio: 16/10;
+        overflow: hidden;
+        position: relative;
+        background: var(--card-2);
+      }
+      .gallery-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.6s;
+      }
+      .gallery-card:hover .gallery-cover img {
+        transform: scale(1.06);
+      }
+      .gallery-cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 40%,
+          rgba(7, 11, 20, 0.85)
+        );
+        pointer-events: none;
+      }
+      .gallery-meta {
+        padding: 20px 22px;
+      }
+      .gallery-tag {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: 10.5px;
+        background: rgba(0, 217, 255, 0.1);
+        border: 1px solid rgba(0, 217, 255, 0.25);
+        color: var(--accent);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .gallery-title {
+        font-size: 17px;
+        margin-top: 10px;
+        color: var(--text);
+      }
+      .gallery-date {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .gallery-count {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 99px;
+        font-size: 11px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .gallery-count i {
+        width: 12px;
+        height: 12px;
+      }
+      .project-card {
+        padding: 0;
+        overflow: hidden;
+      }
+      .project-cover {
+        aspect-ratio: 16/9;
+        background: var(--card-2);
+        overflow: hidden;
+      }
+      .project-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+      .project-card:hover .project-cover img {
+        transform: scale(1.05);
+      }
+      .project-body {
+        padding: 22px;
+      }
+      .project-title {
+        font-size: 18px;
+        color: var(--text);
+      }
+      .project-desc {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin-top: 10px;
+        line-height: 1.7;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .tech-chip {
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: 11px;
+        background: rgba(55, 125, 255, 0.1);
+        border: 1px solid rgba(55, 125, 255, 0.25);
+        color: #9cb9ff;
+      }
+      .project-links {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .system-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .system-status {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        padding: 4px 10px;
+        border-radius: 99px;
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .system-status.public {
+        background: rgba(34, 229, 163, 0.15);
+        color: var(--success);
+        border: 1px solid rgba(34, 229, 163, 0.35);
+      }
+      .system-status.private {
+        background: rgba(255, 77, 109, 0.15);
+        color: var(--danger);
+        border: 1px solid rgba(255, 77, 109, 0.35);
+      }
+      .system-thumb {
+        aspect-ratio: 16/9;
+        background: var(--card-2);
+        overflow: hidden;
+        position: relative;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+      .system-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .system-name {
+        font-size: 17px;
+        color: var(--text);
+      }
+      .system-desc {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin-top: 8px;
+        line-height: 1.7;
+      }
+      .system-meta {
+        display: flex;
+        gap: 14px;
+        margin-top: 14px;
+        font-size: 12px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      .system-meta span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .system-meta i {
+        width: 13px;
+        height: 13px;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--border);
+        transition: 0.25s;
+        color: var(--text);
+      }
+      .contact-item:hover {
+        border-color: rgba(0, 217, 255, 0.35);
+        background: rgba(0, 217, 255, 0.04);
+        transform: translateX(4px);
+      }
+      .ci-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(0, 217, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .ci-label {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      .ci-val {
+        font-size: 14px;
+        color: var(--text);
+        word-break: break-all;
+      }
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 48px 0 28px;
+        margin-top: 60px;
+        background: rgba(7, 11, 20, 0.6);
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .footer-copy {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .back-top {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        color: var(--text);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.25s;
+      }
+      .back-top:hover {
+        background: var(--accent);
+        color: #03121a;
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(6px);
+        padding: 20px;
+        animation: fadeIn 0.2s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal-box {
+        background: var(--card);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        width: min(520px, 100%);
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow);
+        animation: slideUp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .modal-box.wide {
+        width: min(820px, 100%);
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .modal-head {
+        padding: 22px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .modal-head h3 {
+        font-size: 17px;
+        color: var(--text);
+      }
+      .modal-close {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+      .modal-body {
+        padding: 24px;
+      }
+      .modal-foot {
+        padding: 18px 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      #toast-container {
+        position: fixed;
+        top: 90px;
+        right: 20px;
+        z-index: 300;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 360px;
+        pointer-events: none;
+      }
+      .toast {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--card);
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow);
+        animation: slideIn 0.3s ease;
+        pointer-events: auto;
+        border-left: 3px solid var(--accent);
+      }
+      .toast.success {
+        border-left-color: var(--success);
+      }
+      .toast.success i {
+        color: var(--success);
+      }
+      .toast.error {
+        border-left-color: var(--danger);
+      }
+      .toast.error i {
+        color: var(--danger);
+      }
+      .toast.warn {
+        border-left-color: var(--warn);
+      }
+      .toast.warn i {
+        color: var(--warn);
+      }
+      .toast i {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        margin-top: 1px;
+        color: var(--accent);
+      }
+      .toast-msg {
+        font-size: 13.5px;
+        color: var(--text);
+        line-height: 1.5;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.95);
+        z-index: 250;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+      }
+      .lightbox img {
+        max-width: 92vw;
+        max-height: 88vh;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+      .lb-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.08);
+        border: none;
+        color: #fff;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+      }
+      .lb-nav:hover {
+        background: rgba(0, 217, 255, 0.3);
+      }
+      .lb-prev {
+        left: 20px;
+      }
+      .lb-next {
+        right: 20px;
+      }
+      .lb-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border: none;
+        color: #fff;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lb-counter {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .form-group {
+        margin-bottom: 18px;
+      }
+      .form-label {
+        display: block;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 7px;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+      }
+      .form-label .req {
+        color: var(--danger);
+        margin-left: 2px;
+      }
+      .form-control {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+        transition: 0.2s;
+        outline: none;
+      }
+      .form-control:focus {
+        border-color: var(--accent);
+        background: rgba(0, 217, 255, 0.04);
+        box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
+      }
+      .form-control::placeholder {
+        color: rgba(138, 153, 172, 0.5);
+      }
+      textarea.form-control {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .form-error {
+        color: var(--danger);
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+      .form-error.show {
+        display: block;
+      }
+      .checkbox-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13.5px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .checkbox-line input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+      }
+      .progress {
+        height: 5px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 99px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+      .progress > span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent-2), var(--accent));
+        width: 0;
+        transition: width 0.2s;
+      }
+      .img-preview {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        margin-top: 10px;
+      }
+      .admin-shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 260px 1fr;
+      }
+      @media (max-width: 900px) {
+        .admin-shell {
+          grid-template-columns: 1fr;
+        }
+      }
+      .admin-side {
+        background: var(--bg-2);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+      @media (max-width: 900px) {
+        .admin-side {
+          position: fixed;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 260px;
+          z-index: 150;
+          transform: translateX(-100%);
+          transition: 0.3s;
+        }
+        .admin-side.open {
+          transform: none;
+        }
+      }
+      .admin-brand {
+        padding: 24px 22px;
+        border-bottom: 1px solid var(--border);
+      }
+      .admin-brand h2 {
+        font-size: 16px;
+        letter-spacing: 0.08em;
+      }
+      .admin-brand small {
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .admin-menu {
+        padding: 16px 12px;
+        flex: 1;
+        overflow-y: auto;
+      }
+      .admin-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 9px;
+        color: var(--muted);
+        font-size: 13.5px;
+        margin-bottom: 2px;
+        transition: 0.2s;
+      }
+      .admin-menu a i {
+        width: 17px;
+        height: 17px;
+      }
+      .admin-menu a:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+      }
+      .admin-menu a.active {
+        background: linear-gradient(
+          90deg,
+          rgba(0, 217, 255, 0.15),
+          transparent
+        );
+        color: var(--accent);
+        border-left: 2px solid var(--accent);
+      }
+      .admin-main {
+        padding: 28px 32px;
+        background: var(--bg);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      @media (max-width: 600px) {
+        .admin-main {
+          padding: 20px 16px;
+        }
+      }
+      .admin-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 26px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .admin-title {
+        font-size: 22px;
+        color: var(--text);
+      }
+      .admin-title small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 400;
+        margin-top: 4px;
+      }
+      .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+      }
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 217, 255, 0.1);
+        color: var(--accent);
+      }
+      .stat-icon i {
+        width: 22px;
+        height: 22px;
+      }
+      .stat-val {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1;
+      }
+      .stat-lbl {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+      .data-table th {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .data-table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        vertical-align: middle;
+      }
+      .data-table tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .row-actions {
+        display: flex;
+        gap: 6px;
+        justify-content: flex-end;
+      }
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+      }
+      .icon-btn:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: rgba(0, 217, 255, 0.08);
+      }
+      .icon-btn.danger:hover {
+        color: var(--danger);
+        border-color: var(--danger);
+        background: rgba(255, 77, 109, 0.08);
+      }
+      .icon-btn i {
+        width: 15px;
+        height: 15px;
+      }
+      .empty {
+        text-align: center;
+        padding: 56px 24px;
+        color: var(--muted);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .empty i {
+        width: 48px;
+        height: 48px;
+        color: var(--border-strong);
+        margin-bottom: 14px;
+      }
+      .empty h4 {
+        color: var(--text);
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+      .empty p {
+        font-size: 13px;
+        max-width: 380px;
+        margin: 0 auto;
+      }
+      .app-loader {
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 500;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        transition: opacity 0.4s;
+      }
+      .app-loader.hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .loader-ring {
+        width: 52px;
+        height: 52px;
+        border: 3px solid rgba(0, 217, 255, 0.15);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .app-loader p {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 640px) {
+        .section {
+          padding: 64px 0;
+        }
+        .hero-actions .btn {
+          flex: 1;
+        }
+        .modal {
+          padding: 0;
+          align-items: flex-end;
+        }
+        .modal-box {
+          border-radius: 20px 20px 0 0;
+          max-height: 92vh;
+        }
+        .data-table {
+          font-size: 12.5px;
+        }
+        .data-table th,
+        .data-table td {
+          padding: 10px 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app-loader" class="app-loader">
+      <div class="loader-ring"></div>
+      <p>KET · DIGITAL IDENTITY</p>
+    </div>
+
+    <header id="public-nav" class="site-nav">
+      <div class="nav-inner">
+        <a href="#home" class="brand">KET<span>.</span></a>
+        <nav class="nav-links" id="nav-links">
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#skills">Skills</a> <a href="#activities">Activities</a
+          ><a href="#projects">Projects</a> <a href="#systems">Systems</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn btn-ghost btn-sm" id="admin-open-btn">
+            <i data-lucide="shield"></i> Admin
+          </button>
+          <button class="nav-toggle" id="nav-toggle">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="public-app">
+      <section id="home" class="hero">
+        <div class="container">
+          <div class="hero-inner">
+            <div>
+              <span class="eyebrow"
+                ><i data-lucide="sparkles"></i> Digital Identity</span
+              >
+              <h1 class="hero-name" id="hero-name">
+                Loading<span class="accent">.</span>
+              </h1>
+              <span class="hero-role" id="hero-role">—</span>
+              <p class="hero-tagline" id="hero-tagline">—</p>
+              <div class="hero-actions">
+                <a href="#about" class="btn btn-primary"
+                  ><i data-lucide="compass"></i> Explore Portfolio</a
+                >
+                <a href="#projects" class="btn btn-ghost"
+                  ><i data-lucide="folder-kanban"></i> View Projects</a
+                >
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="avatar-frame" id="hero-avatar">
+                <div class="avatar-placeholder">K</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-indicator">
+          <span>Scroll</span>
+          <div class="line"></div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"><i data-lucide="user"></i> About</span>
+            <h2 class="section-title">About <span class="accent">Me</span></h2>
+            <p class="section-desc" id="about-desc">—</p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card reveal">
+              <h3
+                style="
+                  color: var(--accent);
+                  font-size: 15px;
+                  margin-bottom: 12px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.1em;
+                "
+              >
+                Bio
+              </h3>
+              <div
+                id="about-bio"
+                style="color: var(--muted); font-size: 14.5px; line-height: 1.9"
+              ></div>
+            </div>
+            <div class="card reveal">
+              <h3
+                style="
+                  color: var(--accent);
+                  font-size: 15px;
+                  margin-bottom: 12px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.1em;
+                "
+              >
+                Focus
+              </h3>
+              <div
+                id="about-focus"
+                style="color: var(--muted); font-size: 14.5px; line-height: 1.9"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="edu"
+        class="section"
+        style="
+          background: linear-gradient(
+            180deg,
+            transparent,
+            rgba(13, 20, 34, 0.4),
+            transparent
+          );
+        "
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"
+              ><i data-lucide="graduation-cap"></i> Journey</span
+            >
+            <h2 class="section-title">
+              Education &amp; <span class="accent">Experience</span>
+            </h2>
+          </div>
+          <div class="grid grid-2">
+            <div class="reveal">
+              <h3
+                style="
+                  margin-bottom: 20px;
+                  color: var(--text);
+                  font-size: 16px;
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                "
+              >
+                <i
+                  data-lucide="school"
+                  style="width: 18px; height: 18px; color: var(--accent)"
+                ></i>
+                Education
+              </h3>
+              <div id="edu-list"></div>
+            </div>
+            <div class="reveal">
+              <h3
+                style="
+                  margin-bottom: 20px;
+                  color: var(--text);
+                  font-size: 16px;
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                "
+              >
+                <i
+                  data-lucide="briefcase"
+                  style="width: 18px; height: 18px; color: var(--accent)"
+                ></i>
+                Experience
+              </h3>
+              <div id="exp-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"><i data-lucide="zap"></i> Capabilities</span>
+            <h2 class="section-title">
+              Technical <span class="accent">Skills</span>
+            </h2>
+          </div>
+          <div class="grid grid-3" id="skills-list"></div>
+        </div>
+      </section>
+
+      <section
+        id="activities"
+        class="section"
+        style="
+          background: linear-gradient(
+            180deg,
+            transparent,
+            rgba(13, 20, 34, 0.4),
+            transparent
+          );
+        "
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"><i data-lucide="images"></i> Activities</span>
+            <h2 class="section-title">
+              Activities &amp; <span class="accent">Gallery</span>
+            </h2>
+          </div>
+          <div class="grid grid-3" id="activities-list"></div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"
+              ><i data-lucide="folder-kanban"></i> Portfolio</span
+            >
+            <h2 class="section-title">
+              Featured <span class="accent">Projects</span>
+            </h2>
+          </div>
+          <div class="grid grid-3" id="projects-list"></div>
+        </div>
+      </section>
+
+      <section
+        id="systems"
+        class="section"
+        style="
+          background: linear-gradient(
+            180deg,
+            transparent,
+            rgba(13, 20, 34, 0.4),
+            transparent
+          );
+        "
+      >
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"
+              ><i data-lucide="server"></i> Digital Systems</span
+            >
+            <h2 class="section-title">
+              Systems I've <span class="accent">Built</span>
+            </h2>
+            <p class="section-desc">
+              แพลตฟอร์มและระบบที่ผมพัฒนาขึ้น บางระบบ Public
+              บางระบบต้องผ่านการยืนยันสิทธิ์
+            </p>
+          </div>
+          <div class="grid grid-2" id="systems-list"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow"><i data-lucide="mail"></i> Contact</span>
+            <h2 class="section-title">
+              Get In <span class="accent">Touch</span>
+            </h2>
+          </div>
+          <div class="grid grid-3" id="contacts-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand" style="margin-bottom: 6px">KET<span>.</span></div>
+          <p class="footer-copy">
+            © <span id="footer-year"></span> KET | DIGITAL IDENTITY. All rights
+            reserved.
+          </p>
+        </div>
+        <button
+          class="back-top"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        >
+          <i data-lucide="arrow-up"></i>
+        </button>
+      </div>
+    </footer>
+
+    <div id="admin-app" class="admin-shell hidden">
+      <aside class="admin-side" id="admin-side"></aside>
+      <main class="admin-main" id="admin-main"></main>
+    </div>
+
+    <div id="login-modal" class="modal hidden">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3>
+            <i
+              data-lucide="lock"
+              style="
+                width: 16px;
+                height: 16px;
+                vertical-align: -3px;
+                margin-right: 6px;
+                color: var(--accent);
+              "
+            ></i>
+            Admin Sign In
+          </h3>
+          <button class="modal-close" data-close-modal="login-modal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <form id="login-form">
+          <div class="modal-body">
+            <div
+              style="
+                padding: 12px;
+                border-radius: 10px;
+                background: rgba(0, 217, 255, 0.05);
+                border: 1px solid rgba(0, 217, 255, 0.2);
+                font-size: 12.5px;
+                color: var(--muted);
+                margin-bottom: 16px;
+                line-height: 1.6;
+              "
+            >
+              🔑
+              <strong style="color: var(--accent)">ครั้งแรก:</strong> Username
+              <code style="color: var(--accent)">ketsittipong</code> · Password
+              <code style="color: var(--accent)">0882340013ket</code>
+            </div>
+            <div class="form-group">
+              <label class="form-label"
+                >Username<span class="req">*</span></label
+              ><input
+                type="text"
+                class="form-control"
+                id="login-username"
+                autocomplete="username"
+                required
+              />
+              <p class="form-error" id="login-err"></p>
+            </div>
+            <div class="form-group">
+              <label class="form-label"
+                >Password<span class="req">*</span></label
+              ><input
+                type="password"
+                class="form-control"
+                id="login-password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button
+              type="button"
+              class="btn btn-ghost"
+              data-close-modal="login-modal"
+            >
+              Cancel</button
+            ><button type="submit" class="btn btn-primary" id="login-submit">
+              Sign In
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="private-modal" class="modal hidden">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3>
+            <i
+              data-lucide="shield-check"
+              style="
+                width: 16px;
+                height: 16px;
+                vertical-align: -3px;
+                margin-right: 6px;
+                color: var(--danger);
+              "
+            ></i>
+            Secure Access
+          </h3>
+          <button class="modal-close" data-close-modal="private-modal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p
+            style="color: var(--muted); font-size: 13.5px; margin-bottom: 14px"
+          >
+            ระบบนี้เป็น Private System — กรุณากรอกรหัสผ่านเพื่อเข้าถึง
+          </p>
+          <h4
+            id="private-system-name"
+            style="font-size: 16px; color: var(--text); margin-bottom: 6px"
+          >
+            —
+          </h4>
+          <p
+            id="private-system-desc"
+            style="font-size: 13px; color: var(--muted); margin-bottom: 20px"
+          >
+            —
+          </p>
+          <div class="form-group">
+            <label class="form-label">Access Password</label>
+            <div style="position: relative">
+              <input
+                type="password"
+                class="form-control"
+                id="private-password"
+                placeholder="••••••••"
+                style="padding-right: 44px"
+              /><button
+                type="button"
+                class="icon-btn"
+                id="private-toggle"
+                style="
+                  position: absolute;
+                  top: 50%;
+                  right: 6px;
+                  transform: translateY(-50%);
+                  border: none;
+                  background: transparent;
+                "
+              >
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+            <p class="form-error" id="private-error"></p>
+          </div>
+          <div
+            style="
+              padding: 12px;
+              border-radius: 10px;
+              background: rgba(255, 179, 71, 0.08);
+              border: 1px solid rgba(255, 179, 71, 0.3);
+              color: var(--warn);
+              font-size: 12px;
+              line-height: 1.6;
+            "
+          >
+            <strong>หมายเหตุ:</strong> ระบบนี้ทำงานแบบ Client-side ทั้งหมด
+            การตรวจสอบรหัสผ่านจึงเป็นระดับ UX ไม่ใช่การป้องกันขั้นสูง —
+            เหมาะสำหรับ Personal Portfolio / Demo
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" data-close-modal="private-modal">
+            Cancel</button
+          ><button class="btn btn-primary" id="private-submit">
+            Verify &amp; Access
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirm-modal" class="modal hidden">
+      <div class="modal-box" style="max-width: 420px">
+        <div class="modal-head">
+          <h3>
+            <i
+              data-lucide="alert-triangle"
+              style="
+                width: 16px;
+                height: 16px;
+                vertical-align: -3px;
+                margin-right: 6px;
+                color: var(--warn);
+              "
+            ></i>
+            Confirm
+          </h3>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-msg" style="color: var(--muted); font-size: 14px">
+            Are you sure?
+          </p>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" id="confirm-cancel">Cancel</button
+          ><button class="btn btn-danger" id="confirm-ok">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="lightbox" class="lightbox hidden">
+      <button class="lb-close" data-close-modal="lightbox">
+        <i data-lucide="x"></i>
+      </button>
+      <button class="lb-nav lb-prev" id="lb-prev">
+        <i data-lucide="chevron-left"></i>
+      </button>
+      <img id="lb-img" src="" alt="" />
+      <button class="lb-nav lb-next" id="lb-next">
+        <i data-lucide="chevron-right"></i>
+      </button>
+      <div class="lb-counter" id="lb-counter"></div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script type="module">
+      /* ============================================================
+   UTILITIES
+============================================================ */
+      const $ = (s, c = document) => c.querySelector(s);
+      const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+      const esc = (s) =>
+        String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      const safeUrl = (u) => {
+        if (!u) return "";
+        const s = String(u).trim();
+        return /^(https?:\/\/|mailto:|tel:|data:image\/)/i.test(s) ? s : "";
+      };
+      const fmtDate = (ts) => {
+        if (!ts) return "—";
+        const d = new Date(ts);
+        return isNaN(d)
+          ? "—"
+          : d.toLocaleDateString("th-TH", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            });
+      };
+      const nl2br = (s) => esc(s).replace(/\n/g, "<br/>");
+
+      function toast(msg, type = "info", t = 3500) {
+        const c = $("#toast-container");
+        const el = document.createElement("div");
+        el.className = `toast ${type}`;
+        const icons = {
+          info: "info",
+          success: "check-circle-2",
+          error: "x-circle",
+          warn: "alert-triangle",
+        };
+        el.innerHTML = `<i data-lucide="${icons[type] || "info"}"></i><span class="toast-msg">${esc(msg)}</span>`;
+        c.appendChild(el);
+        lucide.createIcons({ root: el });
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transform = "translateX(30px)";
+          el.style.transition = ".3s";
+          setTimeout(() => el.remove(), 300);
+        }, t);
+      }
+      function confirmDialog(msg, okLabel = "Confirm") {
+        return new Promise((res) => {
+          $("#confirm-msg").textContent = msg;
+          $("#confirm-ok").textContent = okLabel;
+          const m = $("#confirm-modal");
+          m.classList.remove("hidden");
+          const cleanup = () => {
+            m.classList.add("hidden");
+            $("#confirm-ok").onclick = null;
+            $("#confirm-cancel").onclick = null;
+          };
+          $("#confirm-ok").onclick = () => {
+            cleanup();
+            res(true);
+          };
+          $("#confirm-cancel").onclick = () => {
+            cleanup();
+            res(false);
+          };
+        });
+      }
+      function emptyState(icon, title, msg) {
+        return `<div class="empty"><i data-lucide="${icon}"></i><h4>${esc(title)}</h4><p>${esc(msg)}</p></div>`;
+      }
+      async function sha256(str) {
+        const buf = new TextEncoder().encode(str);
+        const h = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(h))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      /* ============================================================
+   INDEXEDDB LAYER
+============================================================ */
+      const DB_NAME = "ket_identity_db";
+      const DB_VER = 1;
+      const COLLECTIONS = [
+        "profiles",
+        "education",
+        "experiences",
+        "skills",
+        "activities",
+        "projects",
+        "digitalSystems",
+        "contacts",
+        "_settings",
+      ];
+      let _dbPromise = null;
+
+      function openDB() {
+        if (_dbPromise) return _dbPromise;
+        _dbPromise = new Promise((res, rej) => {
+          const req = indexedDB.open(DB_NAME, DB_VER);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            COLLECTIONS.forEach((c) => {
+              if (!db.objectStoreNames.contains(c))
+                db.createObjectStore(c, { keyPath: "id" });
+            });
+          };
+          req.onsuccess = () => res(req.result);
+          req.onerror = () => rej(req.error);
+        });
+        return _dbPromise;
+      }
+      async function dbOp(store, mode, fn) {
+        const db = await openDB();
+        return new Promise((res, rej) => {
+          const t = db.transaction(store, mode);
+          const s = t.objectStore(store);
+          const r = fn(s);
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => rej(r.error);
+        });
+      }
+
+      const bus = {
+        events: {},
+        on(ev, fn) {
+          (this.events[ev] ||= []).push(fn);
+        },
+        emit(ev) {
+          (this.events[ev] || []).forEach((fn) => {
+            try {
+              fn();
+            } catch (e) {
+              console.error(e);
+            }
+          });
+        },
+      };
+
+      async function getAll(col) {
+        return (await dbOp(col, "readonly", (s) => s.getAll())) || [];
+      }
+      async function getOne(col, id) {
+        return await dbOp(col, "readonly", (s) => s.get(id));
+      }
+      async function addDoc(col, data) {
+        const id = crypto.randomUUID();
+        const doc = {
+          id,
+          ...data,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+        };
+        await dbOp(col, "readwrite", (s) => s.put(doc));
+        bus.emit("data:" + col);
+        return doc;
+      }
+      async function updateDoc(col, id, patch) {
+        const cur = await getOne(col, id);
+        if (!cur) throw new Error("ไม่พบข้อมูล");
+        const doc = { ...cur, ...patch, id, updatedAt: Date.now() };
+        await dbOp(col, "readwrite", (s) => s.put(doc));
+        bus.emit("data:" + col);
+        return doc;
+      }
+      async function deleteDoc(col, id) {
+        await dbOp(col, "readwrite", (s) => s.delete(id));
+        bus.emit("data:" + col);
+      }
+
+      /* ============================================================
+   AUTH (local, SHA-256 hashed in localStorage)
+============================================================ */
+      const ADMIN_KEY = "ket_admin_cred";
+      const SESSION_KEY = "ket_admin_session";
+      const SESSION_DURATION = 8 * 60 * 60 * 1000;
+      const DEFAULT_ADMIN = {
+        username: "ketsittipong",
+        password: "0882340013ket",
+      };
+
+      async function ensureAdmin() {
+        if (!localStorage.getItem(ADMIN_KEY)) {
+          const cred = {
+            username: DEFAULT_ADMIN.username,
+            passwordHash: await sha256(DEFAULT_ADMIN.password),
+            createdAt: Date.now(),
+          };
+          localStorage.setItem(ADMIN_KEY, JSON.stringify(cred));
+        }
+      }
+      async function loginAdmin(username, password) {
+        await ensureAdmin();
+        const cred = JSON.parse(localStorage.getItem(ADMIN_KEY));
+        if (username.trim().toLowerCase() !== cred.username.toLowerCase())
+          return false;
+        if ((await sha256(password)) !== cred.passwordHash) return false;
+        localStorage.setItem(
+          SESSION_KEY,
+          JSON.stringify({
+            user: cred.username,
+            expires: Date.now() + SESSION_DURATION,
+          }),
+        );
+        return true;
+      }
+      function getSession() {
+        try {
+          const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+          if (!s || s.expires < Date.now()) {
+            localStorage.removeItem(SESSION_KEY);
+            return null;
+          }
+          return s;
+        } catch {
+          return null;
+        }
+      }
+      function logoutAdmin() {
+        localStorage.removeItem(SESSION_KEY);
+      }
+      async function changeAdminPassword(oldPw, newPw) {
+        await ensureAdmin();
+        const cred = JSON.parse(localStorage.getItem(ADMIN_KEY));
+        if ((await sha256(oldPw)) !== cred.passwordHash)
+          throw new Error("รหัสผ่านเดิมไม่ถูกต้อง");
+        if (newPw.length < 6)
+          throw new Error("รหัสผ่านใหม่ต้องอย่างน้อย 6 ตัวอักษร");
+        cred.passwordHash = await sha256(newPw);
+        localStorage.setItem(ADMIN_KEY, JSON.stringify(cred));
+      }
+
+      /* ============================================================
+   IMAGE HANDLING (compress → dataURL)
+============================================================ */
+      function fileToDataUrl(file, maxW = 1280, quality = 0.82) {
+        return new Promise((res, rej) => {
+          if (!file) return rej(new Error("ไม่มีไฟล์"));
+          if (
+            !["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(
+              file.type,
+            )
+          )
+            return rej(new Error("เฉพาะ JPG/PNG/WEBP"));
+          if (file.size > 10 * 1024 * 1024)
+            return rej(new Error("ไฟล์ใหญ่เกิน 10MB"));
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              let { width, height } = img;
+              if (width > maxW) {
+                height = (height * maxW) / width;
+                width = maxW;
+              }
+              canvas.width = width;
+              canvas.height = height;
+              canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+              res(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = () => rej(new Error("อ่านรูปไม่สำเร็จ"));
+            img.src = reader.result;
+          };
+          reader.onerror = () => rej(new Error("อ่านไฟล์ไม่สำเร็จ"));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ============================================================
+   PRIVATE SYSTEM PASSWORD
+============================================================ */
+      async function savePrivatePassword(systemId, password) {
+        const existing = (await getOne("_settings", "private-passwords")) || {
+          id: "private-passwords",
+          hashes: {},
+        };
+        existing.hashes = existing.hashes || {};
+        existing.hashes[systemId] = await sha256(password);
+        await dbOp("_settings", "readwrite", (s) => s.put(existing));
+      }
+      async function clearPrivatePassword(systemId) {
+        const existing = await getOne("_settings", "private-passwords");
+        if (!existing || !existing.hashes) return;
+        delete existing.hashes[systemId];
+        await dbOp("_settings", "readwrite", (s) => s.put(existing));
+      }
+      async function checkPrivatePassword(systemId, password) {
+        const s = await getOne("_settings", "private-passwords");
+        if (!s || !s.hashes || !s.hashes[systemId]) return false;
+        return s.hashes[systemId] === (await sha256(password));
+      }
+
+      /* ============================================================
+   NAV / MODALS
+============================================================ */
+      $("#nav-toggle")?.addEventListener("click", () =>
+        $("#nav-links").classList.toggle("open"),
+      );
+      $$(".nav-links a").forEach((a) =>
+        a.addEventListener("click", () =>
+          $("#nav-links").classList.remove("open"),
+        ),
+      );
+      document.addEventListener("click", (e) => {
+        const c = e.target.closest("[data-close-modal]");
+        if (c) {
+          const m = document.getElementById(c.dataset.closeModal);
+          if (m) m.classList.add("hidden");
+        }
+      });
+      window.addEventListener(
+        "scroll",
+        () =>
+          $("#public-nav").classList.toggle("scrolled", window.scrollY > 20),
+        { passive: true },
+      );
+
+      /* ============================================================
+   ROUTER
+============================================================ */
+      let currentAdmin = getSession();
+      function showPublic() {
+        $("#public-app").classList.remove("hidden");
+        $("#public-nav").classList.remove("hidden");
+        $(".site-footer").classList.remove("hidden");
+        $("#admin-app").classList.add("hidden");
+      }
+      function showAdmin() {
+        if (!currentAdmin) {
+          openLoginModal();
+          history.replaceState(null, "", location.pathname);
+          showPublic();
+          return;
+        }
+        $("#public-app").classList.add("hidden");
+        $("#public-nav").classList.add("hidden");
+        $(".site-footer").classList.add("hidden");
+        $("#admin-app").classList.remove("hidden");
+        renderAdminShell();
+        navigateAdmin("dashboard");
+      }
+      function route() {
+        if ((location.hash || "#home") === "#admin") showAdmin();
+        else showPublic();
+      }
+      window.addEventListener("hashchange", route);
+      function openLoginModal() {
+        $("#login-modal").classList.remove("hidden");
+        setTimeout(() => $("#login-username").focus(), 100);
+      }
+      $("#admin-open-btn").onclick = () => {
+        if (currentAdmin) location.hash = "#admin";
+        else openLoginModal();
+      };
+
+      $("#login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const u = $("#login-username").value.trim(),
+          p = $("#login-password").value;
+        const err = $("#login-err"),
+          btn = $("#login-submit");
+        err.classList.remove("show");
+        if (!u || !p) {
+          err.textContent = "กรุณากรอกข้อมูล";
+          err.classList.add("show");
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Signing in...";
+        const ok = await loginAdmin(u, p);
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+        if (ok) {
+          currentAdmin = getSession();
+          $("#login-modal").classList.add("hidden");
+          $("#login-form").reset();
+          toast("เข้าสู่ระบบสำเร็จ", "success");
+          location.hash = "#admin";
+        } else {
+          err.textContent = "Username หรือ Password ไม่ถูกต้อง";
+          err.classList.add("show");
+        }
+      });
+
+      /* Session expiry watcher */
+      setInterval(() => {
+        if (currentAdmin && !getSession()) {
+          currentAdmin = null;
+          toast("Session หมดอายุ กรุณาเข้าสู่ระบบใหม่", "warn");
+          location.hash = "#home";
+          showPublic();
+        }
+      }, 60_000);
+
+      /* ============================================================
+   PUBLIC DATA + RENDER
+============================================================ */
+      const pub = {
+        profile: null,
+        education: [],
+        experiences: [],
+        skills: [],
+        activities: [],
+        projects: [],
+        systems: [],
+        contacts: [],
+      };
+
+      async function loadPublicData() {
+        try {
+          const sortByOrder = (a) =>
+            a.sort((x, y) => (x.sortOrder ?? 999) - (y.sortOrder ?? 999));
+          const profiles = await getAll("profiles");
+          pub.profile = profiles[0] || null;
+          pub.education = sortByOrder(
+            (await getAll("education")).filter((d) => d.isPublished),
+          );
+          pub.experiences = sortByOrder(
+            (await getAll("experiences")).filter((d) => d.isPublished),
+          );
+          pub.skills = sortByOrder(
+            (await getAll("skills")).filter((d) => d.isPublished),
+          );
+          pub.activities = (await getAll("activities")).filter(
+            (d) => d.isPublished,
+          );
+          pub.projects = (await getAll("projects")).filter(
+            (d) => d.isPublished,
+          );
+          pub.systems = (await getAll("digitalSystems")).filter(
+            (d) => d.isPublished,
+          );
+          pub.contacts = sortByOrder(
+            (await getAll("contacts")).filter((d) => d.isPublished),
+          );
+          renderAll();
+        } catch (e) {
+          console.error(e);
+          toast("โหลดข้อมูลไม่สำเร็จ", "error");
+        }
+      }
+
+      function renderAll() {
+        renderHero();
+        renderAbout();
+        renderEducation();
+        renderExperience();
+        renderSkills();
+        renderActivities();
+        renderProjects();
+        renderSystems();
+        renderContacts();
+        observeReveals();
+      }
+
+      function renderHero() {
+        const p = pub.profile;
+        if (!p) {
+          $("#hero-name").innerHTML = 'Your Name<span class="accent">.</span>';
+          $("#hero-role").textContent = "Your Role · Your Identity";
+          $("#hero-tagline").textContent =
+            'ยังไม่มีข้อมูล — คลิก "Admin" เพื่อเพิ่มประวัติส่วนตัว';
+          return;
+        }
+        const parts = (p.name || "Your Name").split(" ");
+        const first = parts[0],
+          rest = parts.slice(1).join(" ");
+        $("#hero-name").innerHTML =
+          `${esc(first)}${rest ? " " + esc(rest) : ""}<span class="accent">.</span>`;
+        $("#hero-role").textContent = p.role || "—";
+        $("#hero-tagline").textContent = p.tagline || "—";
+        if (p.avatarUrl && safeUrl(p.avatarUrl))
+          $("#hero-avatar").innerHTML =
+            `<img src="${esc(p.avatarUrl)}" alt="${esc(p.name || "Profile")}" />`;
+        else
+          $("#hero-avatar").innerHTML =
+            `<div class="avatar-placeholder">${esc((p.name || "K").charAt(0).toUpperCase())}</div>`;
+      }
+      function renderAbout() {
+        const p = pub.profile;
+        $("#about-desc").textContent =
+          p?.tagline || "ประวัติและข้อมูลส่วนตัวจะแสดงที่นี่";
+        $("#about-bio").innerHTML = p?.bio
+          ? `<p>${nl2br(p.bio)}</p>`
+          : '<p style="color:var(--muted)">ยังไม่มีข้อมูล</p>';
+        $("#about-focus").innerHTML = p?.focus
+          ? `<p>${nl2br(p.focus)}</p>`
+          : '<p style="color:var(--muted)">ยังไม่มีข้อมูล</p>';
+      }
+      const tlItem = (i) => {
+        const date =
+          [i.startDate, i.endDate].filter(Boolean).join(" — ") ||
+          fmtDate(i.createdAt);
+        return `<div class="tl-item"><div class="tl-date">${esc(date)}</div><div class="tl-title">${esc(i.title || "—")}</div>${i.sub ? `<div class="tl-sub">${esc(i.sub)}</div>` : ""}${i.description ? `<p class="tl-desc">${esc(i.description)}</p>` : ""}</div>`;
+      };
+      function renderEducation() {
+        const el = $("#edu-list");
+        if (!pub.education.length) {
+          el.innerHTML = emptyState(
+            "school",
+            "No education",
+            "Add records from Admin",
+          );
+          lucide.createIcons({ root: el });
+          return;
+        }
+        el.innerHTML = `<div class="timeline">${pub.education.map((i) => tlItem({ title: i.institution, sub: [i.degree, i.field].filter(Boolean).join(" · "), startDate: i.startDate, endDate: i.endDate, description: i.description })).join("")}</div>`;
+      }
+      function renderExperience() {
+        const el = $("#exp-list");
+        if (!pub.experiences.length) {
+          el.innerHTML = emptyState(
+            "briefcase",
+            "No experience",
+            "Add records from Admin",
+          );
+          lucide.createIcons({ root: el });
+          return;
+        }
+        el.innerHTML = `<div class="timeline">${pub.experiences.map((i) => tlItem({ title: i.organization, sub: i.role, startDate: i.startDate, endDate: i.endDate, description: i.description })).join("")}</div>`;
+      }
+      function renderSkills() {
+        const el = $("#skills-list");
+        if (!pub.skills.length) {
+          el.innerHTML = emptyState(
+            "zap",
+            "No skills",
+            "Add skills from Admin",
+          );
+          lucide.createIcons({ root: el });
+          return;
+        }
+        el.innerHTML = pub.skills
+          .map(
+            (s) => `
+    <div class="card reveal">
+      <div class="skill-head"><div class="skill-icon"><i data-lucide="${esc(s.icon || "code")}"></i></div><div><div class="skill-name">${esc(s.name)}</div><div class="skill-cat">${esc(s.category || "General")}</div></div></div>
+      <div class="skill-bar"><span style="width:${Math.min(100, Math.max(0, Number(s.level) || 0))}%"></span></div>
+      <div class="skill-level"><span>Proficiency</span><span>${Number(s.level) || 0}%</span></div>
+      ${s.description ? `<p class="skill-desc">${esc(s.description)}</p>` : ""}
+    </div>`,
+          )
+          .join("");
+        lucide.createIcons({ root: el });
+      }
+      function renderActivities() {
+        const el = $("#activities-list");
+        if (!pub.activities.length) {
+          el.innerHTML = emptyState(
+            "images",
+            "No activities",
+            "Add from Admin",
+          );
+          lucide.createIcons({ root: el });
+          return;
+        }
+        el.innerHTML = pub.activities
+          .map((a) => {
+            const imgs = Array.isArray(a.images) ? a.images : [];
+            const cover = imgs[0] ? safeUrl(imgs[0]) : "";
+            return `<div class="card gallery-card reveal" data-activity-id="${esc(a.id)}">
+      <div class="gallery-cover">${cover ? `<img src="${esc(cover)}" alt="${esc(a.title)}" loading="lazy"/>` : ""}<div class="gallery-count"><i data-lucide="image"></i> ${imgs.length}</div></div>
+      <div class="gallery-meta">${a.category ? `<span class="gallery-tag">${esc(a.category)}</span>` : ""}<div class="gallery-title">${esc(a.title || "—")}</div><div class="gallery-date">${esc(a.date || fmtDate(a.createdAt))}</div></div>
+    </div>`;
+          })
+          .join("");
+        lucide.createIcons({ root: el });
+        $$(".gallery-card", el).forEach(
+          (card) =>
+            (card.onclick = () => {
+              const act = pub.activities.find(
+                (x) => x.id === card.dataset.activityId,
+              );
+              if (act) openLightbox(act.images || [], 0);
+            }),
+        );
+      }
+      function renderProjects() {
+        const el = $("#projects-list");
+        if (!pub.projects.length) {
+          el.innerHTML = emptyState(
+            "folder-kanban",
+            "No projects",
+            "Add from Admin",
+          );
+          lucide.createIcons({ root: el });
+          return;
+        }
+        el.innerHTML = pub.projects
+          .map(
+            (p) => `
+    <div class="card project-card reveal">
+      <div class="project-cover">${p.imageUrl ? `<img src="${esc(safeUrl(p.imageUrl))}" alt="${esc(p.title)}" loading="lazy"/>` : ""}</div>
+      <div class="project-body">
+        <div class="project-title">${esc(p.title || "—")}</div>
+        <p class="project-desc">${esc(p.description || "")}</p>
+        ${Array.isArray(p.techStack) && p.techStack.length ? `<div class="tech-stack">${p.techStack.map((t) => `<span class="tech-chip">${esc(t)}</span>`).join("")}</div>` : ""}
+        ${p.url && safeUrl(p.url) ? `<div class="project-links"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline"><i data-lucide="external-link"></i> View</a></div>` : ""}
+      </div>
+    </div>`,
+          )
+          .join("");
+        lucide.createIcons({ root: el });
+      }
+      function renderSystems() {
+        const el = $("#systems-list");
+        if (!pub.systems.length) {
+          el.innerHTML = emptyState("server", "No systems", "Add from Admin");
+          lucide.createIcons({ root: el });
+          return;
+        }
+        el.innerHTML = pub.systems
+          .map((s) => {
+            const isPriv = s.accessMode === "private";
+            return `<div class="card system-card reveal">
+      <span class="system-status ${isPriv ? "private" : "public"}">${isPriv ? "Private" : "Public"}</span>
+      ${s.imageUrl ? `<div class="system-thumb"><img src="${esc(safeUrl(s.imageUrl))}" alt="${esc(s.title)}" loading="lazy"/></div>` : ""}
+      <div class="system-name">${esc(s.title || "—")}</div>
+      <p class="system-desc">${esc(s.description || "")}</p>
+      ${Array.isArray(s.techStack) && s.techStack.length ? `<div class="tech-stack">${s.techStack.map((t) => `<span class="tech-chip">${esc(t)}</span>`).join("")}</div>` : ""}
+      <div class="system-meta">${s.type ? `<span><i data-lucide="tag"></i> ${esc(s.type)}</span>` : ""}${s.dateCreated ? `<span><i data-lucide="calendar"></i> ${esc(s.dateCreated)}</span>` : ""}</div>
+      <div class="project-links"><button class="btn btn-sm btn-primary" data-system-id="${esc(s.id)}"><i data-lucide="${isPriv ? "shield-check" : "external-link"}"></i> ${isPriv ? "Enter Secure System" : "Open System"}</button></div>
+    </div>`;
+          })
+          .join("");
+        lucide.createIcons({ root: el });
+        $$("[data-system-id]", el).forEach(
+          (b) => (b.onclick = () => handleSystemAccess(b.dataset.systemId)),
+        );
+      }
+      function renderContacts() {
+        const el = $("#contacts-list");
+        if (!pub.contacts.length) {
+          el.innerHTML = emptyState("mail", "No contacts", "Add from Admin");
+          lucide.createIcons({ root: el });
+          return;
+        }
+        el.innerHTML = pub.contacts
+          .map((c) => {
+            const url = safeUrl(c.url || "");
+            const inner = `<div class="ci-icon"><i data-lucide="${esc(c.icon || "link")}"></i></div><div><div class="ci-label">${esc(c.type || "Link")}</div><div class="ci-val">${esc(c.label || c.url || "")}</div></div>`;
+            return url
+              ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="contact-item">${inner}</a>`
+              : `<div class="contact-item">${inner}</div>`;
+          })
+          .join("");
+        lucide.createIcons({ root: el });
+      }
+
+      /* ============================================================
+   PRIVATE SYSTEM ACCESS
+============================================================ */
+      let currentPrivate = null;
+      function handleSystemAccess(id) {
+        const sys = pub.systems.find((s) => s.id === id);
+        if (!sys) return;
+        if (sys.accessMode !== "private") {
+          const u = safeUrl(sys.url || "");
+          if (u) window.open(u, "_blank", "noopener,noreferrer");
+          else toast("ระบบนี้ยังไม่มี URL", "warn");
+          return;
+        }
+        currentPrivate = sys;
+        $("#private-system-name").textContent = sys.title || "—";
+        $("#private-system-desc").textContent = sys.description || "";
+        $("#private-password").value = "";
+        $("#private-error").classList.remove("show");
+        $("#private-modal").classList.remove("hidden");
+      }
+      $("#private-toggle").onclick = () => {
+        const i = $("#private-password");
+        i.type = i.type === "password" ? "text" : "password";
+      };
+      $("#private-submit").onclick = async () => {
+        const pwd = $("#private-password").value;
+        const err = $("#private-error"),
+          btn = $("#private-submit");
+        err.classList.remove("show");
+        if (!pwd) {
+          err.textContent = "กรุณากรอกรหัสผ่าน";
+          err.classList.add("show");
+          return;
+        }
+        if (!currentPrivate) return;
+        btn.disabled = true;
+        btn.textContent = "Verifying...";
+        try {
+          const ok = await checkPrivatePassword(currentPrivate.id, pwd);
+          if (ok) {
+            const url = safeUrl(currentPrivate.url || "");
+            if (!url) {
+              err.textContent = "ระบบนี้ยังไม่มี URL";
+              err.classList.add("show");
+              return;
+            }
+            $("#private-modal").classList.add("hidden");
+            toast("ยืนยันสำเร็จ กำลังเปิดระบบ...", "success");
+            setTimeout(
+              () => window.open(url, "_blank", "noopener,noreferrer"),
+              300,
+            );
+          } else {
+            err.textContent = "รหัสผ่านไม่ถูกต้อง";
+            err.classList.add("show");
+          }
+        } catch (e) {
+          err.textContent = "เกิดข้อผิดพลาด: " + e.message;
+          err.classList.add("show");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Verify & Access";
+        }
+      };
+
+      /* ============================================================
+   LIGHTBOX
+============================================================ */
+      let lbImgs = [],
+        lbIdx = 0;
+      function openLightbox(imgs, start = 0) {
+        lbImgs = (imgs || []).map(safeUrl).filter(Boolean);
+        if (!lbImgs.length) return;
+        lbIdx = start;
+        updateLb();
+        $("#lightbox").classList.remove("hidden");
+      }
+      function updateLb() {
+        $("#lb-img").src = lbImgs[lbIdx];
+        $("#lb-counter").textContent = `${lbIdx + 1} / ${lbImgs.length}`;
+      }
+      $("#lb-prev").onclick = () => {
+        lbIdx = (lbIdx - 1 + lbImgs.length) % lbImgs.length;
+        updateLb();
+      };
+      $("#lb-next").onclick = () => {
+        lbIdx = (lbIdx + 1) % lbImgs.length;
+        updateLb();
+      };
+      document.addEventListener("keydown", (e) => {
+        if ($("#lightbox").classList.contains("hidden")) return;
+        if (e.key === "ArrowLeft") $("#lb-prev").click();
+        if (e.key === "ArrowRight") $("#lb-next").click();
+        if (e.key === "Escape") $("#lightbox").classList.add("hidden");
+      });
+
+      /* ============================================================
+   REVEAL ANIMATIONS
+============================================================ */
+      let revealObs = null;
+      function observeReveals() {
+        if (!("IntersectionObserver" in window)) {
+          $$(".reveal").forEach((el) => el.classList.add("visible"));
+          return;
+        }
+        if (!revealObs)
+          revealObs = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("visible");
+                  revealObs.unobserve(e.target);
+                }
+              }),
+            { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+          );
+        $$(".reveal:not(.visible)").forEach((el) => revealObs.observe(el));
+      }
+
+      /* ============================================================
+   ADMIN SCHEMAS
+============================================================ */
+      const SCHEMAS = {
+        profiles: {
+          label: "โปรไฟล์",
+          icon: "user",
+          fields: [
+            {
+              key: "name",
+              label: "ชื่อ-นามสกุล",
+              type: "text",
+              required: true,
+            },
+            { key: "role", label: "ตำแหน่ง / บทบาท", type: "text" },
+            { key: "tagline", label: "คำแนะนำตัว (สั้น)", type: "textarea" },
+            { key: "bio", label: "ประวัติส่วนตัว", type: "textarea" },
+            { key: "focus", label: "ความสนใจ / เป้าหมาย", type: "textarea" },
+            { key: "avatarUrl", label: "รูปโปรไฟล์", type: "image" },
+            {
+              key: "isPublished",
+              label: "เผยแพร่",
+              type: "checkbox",
+              default: true,
+            },
+          ],
+        },
+        education: {
+          label: "การศึกษา",
+          icon: "graduation-cap",
+          fields: [
+            {
+              key: "institution",
+              label: "สถานศึกษา",
+              type: "text",
+              required: true,
+            },
+            { key: "degree", label: "วุฒิการศึกษา", type: "text" },
+            { key: "field", label: "สาขา", type: "text" },
+            { key: "startDate", label: "ปีเริ่มต้น", type: "text" },
+            { key: "endDate", label: "ปีสิ้นสุด", type: "text" },
+            { key: "description", label: "รายละเอียด", type: "textarea" },
+            { key: "sortOrder", label: "ลำดับ", type: "number" },
+            {
+              key: "isPublished",
+              label: "เผยแพร่",
+              type: "checkbox",
+              default: true,
+            },
+          ],
+        },
+        experiences: {
+          label: "ประสบการณ์",
+          icon: "briefcase",
+          fields: [
+            {
+              key: "organization",
+              label: "หน่วยงาน",
+              type: "text",
+              required: true,
+            },
+            { key: "role", label: "ตำแหน่ง", type: "text" },
+            { key: "startDate", label: "วันที่เริ่ม", type: "text" },
+            { key: "endDate", label: "วันที่สิ้นสุด", type: "text" },
+            { key: "description", label: "รายละเอียด", type: "textarea" },
+            { key: "sortOrder", label: "ลำดับ", type: "number" },
+            {
+              key: "isPublished",
+              label: "เผยแพร่",
+              type: "checkbox",
+              default: true,
+            },
+          ],
+        },
+        skills: {
+          label: "ทักษะ",
+          icon: "zap",
+          fields: [
+            { key: "name", label: "ชื่อทักษะ", type: "text", required: true },
+            { key: "category", label: "หมวดหมู่", type: "text" },
+            {
+              key: "level",
+              label: "ระดับ (0-100)",
+              type: "number",
+              default: 70,
+            },
+            { key: "description", label: "รายละเอียด", type: "textarea" },
+            {
+              key: "icon",
+              label: "Lucide Icon (เช่น code, database)",
+              type: "text",
+              default: "code",
+            },
+            { key: "sortOrder", label: "ลำดับ", type: "number" },
+            {
+              key: "isPublished",
+              label: "เผยแพร่",
+              type: "checkbox",
+              default: true,
+            },
+          ],
+        },
+        activities: {
+          label: "กิจกรรม",
+          icon: "images",
+          fields: [
+            {
+              key: "title",
+              label: "ชื่อกิจกรรม",
+              type: "text",
+              required: true,
+            },
+            { key: "date", label: "วันที่", type: "text" },
+            { key: "category", label: "หมวดหมู่", type: "text" },
+            { key: "description", label: "รายละเอียด", type: "textarea" },
+            { key: "images", label: "ภาพกิจกรรม (หลายภาพ)", type: "images" },
+            {
+              key: "isPublished",
+              label: "เผยแพร่",
+              type: "checkbox",
+              default: true,
+            },
+          ],
+        },
+        projects: {
+          label: "ผลงาน",
+          icon: "folder-kanban",
+          fields: [
+            {
+              key: "title",
+              label: "ชื่อโครงการ",
+              type: "text",
+              required: true,
+            },
+            { key: "description", label: "รายละเอียด", type: "textarea" },
+            { key: "imageUrl", label: "ภาพหน้าปก", type: "image" },
+            { key: "techStack", label: "เทคโนโลยี (คั่นด้วย ,)", type: "tags" },
+            { key: "url", label: "URL โครงการ", type: "url" },
+            { key: "dateCreated", label: "วันที่", type: "text" },
+            {
+              key: "isPublished",
+              label: "เผยแพร่",
+              type: "checkbox",
+              default: true,
+            },
+          ],
+        },
+        digitalSystems: {
+          label: "Digital Systems",
+          icon: "server",
+          fields: [
+            { key: "title", label: "ชื่อระบบ", type: "text", required: true },
+            { key: "description", label: "รายละเอียด", type: "textarea" },
+            { key: "imageUrl", label: "Screenshot", type: "image" },
+            { key: "url", label: "URL ระบบ", type: "url" },
+            { key: "type", label: "ประเภทระบบ", type: "text" },
+            { key: "techStack", label: "Technology Stack", type: "tags" },
+            { key: "dateCreated", label: "วันที่สร้าง", type: "text" },
+            {
+              key: "accessMode",
+              label: "การเข้าถึง",
+              type: "select",
+              options: ["public", "private"],
+              default: "public",
+            },
+            {
+              key: "privatePassword",
+              label: "Private Password (เว้นว่างเพื่อคงรหัสเดิม)",
+              type: "password",
+            },
+            {
+              key: "isPublished",
+              label: "เผยแพร่",
+              type: "checkbox",
+              default: true,
+            },
+          ],
+        },
+        contacts: {
+          label: "ช่องทางติดต่อ",
+          icon: "mail",
+          fields: [
+            {
+              key: "type",
+              label: "ประเภท (Email / Facebook / Instagram)",
+              type: "text",
+              required: true,
+            },
+            { key: "label", label: "ข้อความที่แสดง", type: "text" },
+            { key: "url", label: "URL หรือ mailto:", type: "url" },
+            {
+              key: "icon",
+              label: "Lucide Icon (mail, facebook, instagram)",
+              type: "text",
+              default: "link",
+            },
+            { key: "sortOrder", label: "ลำดับ", type: "number" },
+            {
+              key: "isPublished",
+              label: "เผยแพร่",
+              type: "checkbox",
+              default: true,
+            },
+          ],
+        },
+      };
+
+      /* ============================================================
+   ADMIN SHELL
+============================================================ */
+      function renderAdminShell() {
+        const side = $("#admin-side");
+        const links = [
+          { id: "dashboard", label: "Dashboard", icon: "layout-dashboard" },
+          { id: "profiles", label: "ประวัติส่วนตัว", icon: "user" },
+          { id: "education", label: "การศึกษา", icon: "graduation-cap" },
+          { id: "experiences", label: "ประสบการณ์", icon: "briefcase" },
+          { id: "skills", label: "ทักษะ", icon: "zap" },
+          { id: "activities", label: "กิจกรรม", icon: "images" },
+          { id: "projects", label: "ผลงาน", icon: "folder-kanban" },
+          { id: "digitalSystems", label: "Digital Systems", icon: "server" },
+          { id: "contacts", label: "ช่องทางติดต่อ", icon: "mail" },
+          { id: "settings", label: "ตั้งค่า & Backup", icon: "settings" },
+        ];
+        side.innerHTML = `
+    <div class="admin-brand"><h2>KET<span style="color:var(--accent)">.</span> ADMIN</h2><small>Control Center</small></div>
+    <nav class="admin-menu">
+      ${links.map((l) => `<a href="#" data-admin-nav="${l.id}"><i data-lucide="${l.icon}"></i> ${l.label}</a>`).join("")}
+      <a href="#" id="admin-logout"><i data-lucide="log-out"></i> Logout</a>
+    </nav>
+    <div style="padding:16px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)">Signed in: <span style="color:var(--accent)">${esc(currentAdmin?.user || "")}</span></div>`;
+        lucide.createIcons({ root: side });
+        $$("[data-admin-nav]", side).forEach(
+          (a) =>
+            (a.onclick = (e) => {
+              e.preventDefault();
+              navigateAdmin(a.dataset.adminNav);
+            }),
+        );
+        $("#admin-logout").onclick = async (e) => {
+          e.preventDefault();
+          if (await confirmDialog("ออกจากระบบ?", "Logout")) {
+            logoutAdmin();
+            currentAdmin = null;
+            location.hash = "#home";
+            toast("ออกจากระบบแล้ว", "success");
+          }
+        };
+      }
+      function navigateAdmin(section) {
+        $$("[data-admin-nav]").forEach((a) =>
+          a.classList.toggle("active", a.dataset.adminNav === section),
+        );
+        if (section === "dashboard") return renderAdminDashboard();
+        if (section === "settings") return renderAdminSettings();
+        if (SCHEMAS[section]) return renderAdminCollection(section);
+      }
+
+      async function renderAdminDashboard() {
+        const main = $("#admin-main");
+        const stats = [
+          { k: "activities", label: "Activities", icon: "images" },
+          { k: "projects", label: "Projects", icon: "folder-kanban" },
+          { k: "digitalSystems", label: "Systems", icon: "server" },
+          { k: "skills", label: "Skills", icon: "zap" },
+        ];
+        main.innerHTML = `<div class="admin-topbar"><div class="admin-title">Dashboard <small>ภาพรวมระบบ</small></div></div>
+    <div class="grid grid-4" id="stat-grid"></div>
+    <div class="card" style="margin-top:24px">
+      <h3 style="font-size:16px;margin-bottom:12px">🚀 Quick Start</h3>
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.8">1. ไปที่ <strong style="color:var(--accent)">ประวัติส่วนตัว</strong> → เพิ่มข้อมูลโปรไฟล์<br>2. เพิ่ม <strong style="color:var(--accent)">การศึกษา</strong>, <strong style="color:var(--accent)">ประสบการณ์</strong>, <strong style="color:var(--accent)">ทักษะ</strong><br>3. เพิ่ม <strong style="color:var(--accent)">ผลงาน</strong> และ <strong style="color:var(--accent)">Digital Systems</strong><br>4. ออกจากระบบ → ตรวจสอบหน้า Public</p>
+    </div>`;
+        lucide.createIcons({ root: main });
+        const counts = {};
+        for (const s of stats) {
+          try {
+            counts[s.k] = (await getAll(s.k)).length;
+          } catch (e) {
+            counts[s.k] = "—";
+          }
+        }
+        $("#stat-grid").innerHTML = stats
+          .map(
+            (s) =>
+              `<div class="card stat-card"><div class="stat-icon"><i data-lucide="${s.icon}"></i></div><div><div class="stat-val">${counts[s.k]}</div><div class="stat-lbl">${s.label}</div></div></div>`,
+          )
+          .join("");
+        lucide.createIcons({ root: $("#stat-grid") });
+      }
+
+      async function renderAdminCollection(col) {
+        const schema = SCHEMAS[col];
+        $("#admin-main").innerHTML = `
+    <div class="admin-topbar"><div class="admin-title">${schema.label} <small>จัดการข้อมูล ${col}</small></div><button class="btn btn-primary" id="btn-add-new"><i data-lucide="plus"></i> เพิ่มใหม่</button></div>
+    <div class="card" style="padding:0;overflow:hidden"><div id="list-loading" style="padding:32px;text-align:center;color:var(--muted)">Loading...</div><div id="list-container" style="overflow-x:auto"></div></div>`;
+        lucide.createIcons({ root: $("#admin-main") });
+        $("#btn-add-new").onclick = () => openEditor(col, null);
+        await loadList(col);
+      }
+
+      async function loadList(col) {
+        const schema = SCHEMAS[col],
+          loading = $("#list-loading"),
+          c = $("#list-container");
+        try {
+          const docs = await getAll(col);
+          loading.style.display = "none";
+          if (!docs.length) {
+            c.innerHTML = `<div style="padding:32px">${emptyState(schema.icon, "ยังไม่มีข้อมูล", 'กดปุ่ม "เพิ่มใหม่" เพื่อเริ่มต้น')}</div>`;
+            lucide.createIcons({ root: c });
+            return;
+          }
+          const cols = schema.fields
+            .filter((f) => ["text", "url", "select", "number"].includes(f.type))
+            .slice(0, 3);
+          c.innerHTML = `<table class="data-table"><thead><tr>${cols.map((f) => `<th>${esc(f.label)}</th>`).join("")}<th>Published</th><th style="text-align:right">Actions</th></tr></thead><tbody>
+      ${docs.map((d) => `<tr>${cols.map((f) => `<td>${esc(String(d[f.key] ?? "—").slice(0, 60))}</td>`).join("")}<td>${d.isPublished ? '<span style="color:var(--success)">● Yes</span>' : '<span style="color:var(--muted)">○ No</span>'}</td><td><div class="row-actions"><button class="icon-btn" data-edit="${esc(d.id)}"><i data-lucide="pencil"></i></button><button class="icon-btn danger" data-del="${esc(d.id)}"><i data-lucide="trash-2"></i></button></div></td></tr>`).join("")}
+    </tbody></table>`;
+          lucide.createIcons({ root: c });
+          $$("[data-edit]", c).forEach(
+            (b) =>
+              (b.onclick = () =>
+                openEditor(
+                  col,
+                  docs.find((x) => x.id === b.dataset.edit),
+                )),
+          );
+          $$("[data-del]", c).forEach(
+            (b) => (b.onclick = () => deleteRecord(col, b.dataset.del)),
+          );
+        } catch (e) {
+          loading.textContent = "โหลดไม่สำเร็จ: " + e.message;
+        }
+      }
+
+      function openEditor(col, existing) {
+        const schema = SCHEMAS[col],
+          isEdit = !!existing;
+        document.getElementById("editor-modal")?.remove();
+        const m = document.createElement("div");
+        m.id = "editor-modal";
+        m.className = "modal";
+        m.innerHTML = `<div class="modal-box wide">
+    <div class="modal-head"><h3>${isEdit ? "แก้ไข" : "เพิ่ม"} ${schema.label}</h3><button class="modal-close" data-editor-close><i data-lucide="x"></i></button></div>
+    <form id="editor-form"><div class="modal-body" id="editor-fields"></div>
+    <div class="modal-foot"><button type="button" class="btn btn-ghost" data-editor-close>Cancel</button><button type="submit" class="btn btn-primary" id="editor-save">Save</button></div></form>
+  </div>`;
+        document.body.appendChild(m);
+        lucide.createIcons({ root: m });
+        m.querySelectorAll("[data-editor-close]").forEach(
+          (b) => (b.onclick = () => m.remove()),
+        );
+        m.addEventListener("click", (e) => {
+          if (e.target === m) m.remove();
+        });
+        m.querySelector("#editor-fields").innerHTML = schema.fields
+          .map((f) => renderField(f, existing?.[f.key]))
+          .join("");
+        schema.fields.forEach((f) => {
+          if (f.type === "image" || f.type === "images") bindUploader(f, m);
+        });
+        m.querySelector("#editor-form").addEventListener(
+          "submit",
+          async (e) => {
+            e.preventDefault();
+            await saveRecord(col, existing?.id, schema, m);
+          },
+        );
+      }
+
+      function renderField(f, value) {
+        const v = value ?? f.default ?? "";
+        const req = f.required ? '<span class="req">*</span>' : "";
+        const id = `f-${f.key}`;
+        let input = "";
+        if (f.type === "textarea")
+          input = `<textarea class="form-control" id="${id}" ${f.required ? "required" : ""}>${esc(v)}</textarea>`;
+        else if (f.type === "number")
+          input = `<input type="number" class="form-control" id="${id}" value="${esc(v)}" ${f.required ? "required" : ""}>`;
+        else if (f.type === "url")
+          input = `<input type="url" class="form-control" id="${id}" value="${esc(v)}" placeholder="https://..." ${f.required ? "required" : ""}>`;
+        else if (f.type === "password")
+          input = `<input type="password" class="form-control" id="${id}" value="" placeholder="เว้นว่างเพื่อไม่เปลี่ยน" autocomplete="new-password">`;
+        else if (f.type === "checkbox")
+          return `<div class="form-group"><label class="checkbox-line"><input type="checkbox" id="${id}" ${v ? "checked" : ""}> ${esc(f.label)}</label></div>`;
+        else if (f.type === "select")
+          input = `<select class="form-control" id="${id}">${f.options.map((o) => `<option value="${esc(o)}" ${v === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+        else if (f.type === "tags")
+          input = `<input type="text" class="form-control" id="${id}" value="${esc(Array.isArray(v) ? v.join(", ") : v)}" placeholder="React, Node.js, Firebase">`;
+        else if (f.type === "image")
+          input = `
+    <input type="url" class="form-control" id="${id}" value="${esc(v.startsWith?.("data:") ? "" : v)}" placeholder="https://... หรืออัปโหลดด้านล่าง" style="margin-bottom:8px">
+    <input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="${id}-file" style="display:none">
+    <button type="button" class="btn btn-ghost btn-sm" data-pick="${id}"><i data-lucide="upload"></i> Upload Image</button>
+    <div class="progress" id="${id}-progress" style="display:none"><span></span></div>
+    <div id="${id}-preview">${v && safeUrl(v) ? `<img src="${esc(v)}" class="img-preview"/>` : ""}</div>`;
+        else if (f.type === "images") {
+          const arr = Array.isArray(v) ? v : [];
+          input = `<input type="file" accept="image/jpeg,image/jpg,image/png,image/webp" id="${id}-file" multiple style="display:none">
+      <button type="button" class="btn btn-ghost btn-sm" data-pick="${id}"><i data-lucide="upload"></i> Upload Images</button>
+      <div class="progress" id="${id}-progress" style="display:none"><span></span></div>
+      <div id="${id}-preview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+        ${arr.map((url) => `<div style="position:relative"><img src="${esc(safeUrl(url))}" class="img-preview"/><button type="button" class="icon-btn danger" data-remove-img="${esc(url)}" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px"><i data-lucide="x"></i></button></div>`).join("")}
+      </div>
+      <input type="hidden" id="${id}-data" value='${esc(JSON.stringify(arr))}'>`;
+        } else
+          input = `<input type="text" class="form-control" id="${id}" value="${esc(v)}" ${f.required ? "required" : ""}>`;
+        return `<div class="form-group"><label class="form-label">${esc(f.label)}${req}</label>${input}</div>`;
+      }
+
+      function bindUploader(f, m) {
+        const id = `f-${f.key}`;
+        const btn = m.querySelector(`[data-pick="${id}"]`);
+        const fileInp = m.querySelector(`#${id}-file`);
+        const prog = m.querySelector(`#${id}-progress`);
+        if (!btn || !fileInp) return;
+        btn.onclick = () => fileInp.click();
+        fileInp.onchange = async () => {
+          const files = Array.from(fileInp.files || []);
+          if (!files.length) return;
+          prog.style.display = "block";
+          const bar = prog.querySelector("span");
+          if (f.type === "image") {
+            try {
+              bar.style.width = "30%";
+              const dataUrl = await fileToDataUrl(files[0]);
+              bar.style.width = "100%";
+              const urlInput = m.querySelector(`#${id}`);
+              urlInput.value = "";
+              const prev = m.querySelector(`#${id}-preview`);
+              prev.innerHTML = `<img src="${dataUrl}" class="img-preview" data-stored="1"/>`;
+              prev.dataset.dataUrl = dataUrl;
+              toast("อัปโหลดสำเร็จ", "success");
+            } catch (e) {
+              toast(e.message, "error");
+            } finally {
+              setTimeout(() => (prog.style.display = "none"), 400);
+            }
+          } else {
+            const di = m.querySelector(`#${id}-data`);
+            const arr = JSON.parse(di.value || "[]");
+            for (let i = 0; i < files.length; i++) {
+              try {
+                bar.style.width =
+                  Math.round(((i + 1) / files.length) * 100) + "%";
+                const dataUrl = await fileToDataUrl(files[i]);
+                arr.push(dataUrl);
+              } catch (e) {
+                toast(e.message, "error");
+              }
+            }
+            di.value = JSON.stringify(arr);
+            const prev = m.querySelector(`#${id}-preview`);
+            prev.innerHTML = arr
+              .map(
+                (url) =>
+                  `<div style="position:relative"><img src="${esc(url)}" class="img-preview"/><button type="button" class="icon-btn danger" data-remove-img="${esc(url)}" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px"><i data-lucide="x"></i></button></div>`,
+              )
+              .join("");
+            lucide.createIcons({ root: prev });
+            bindRemove(m, f);
+            setTimeout(() => (prog.style.display = "none"), 400);
+          }
+        };
+        if (f.type === "images") bindRemove(m, f);
+      }
+
+      function bindRemove(m, f) {
+        const id = `f-${f.key}`;
+        m.querySelectorAll(`#${id}-preview [data-remove-img]`).forEach(
+          (b) =>
+            (b.onclick = () => {
+              const url = b.dataset.removeImg;
+              const di = m.querySelector(`#${id}-data`);
+              const arr = JSON.parse(di.value || "[]").filter((x) => x !== url);
+              di.value = JSON.stringify(arr);
+              b.parentElement.remove();
+            }),
+        );
+      }
+
+      async function saveRecord(col, existingId, schema, m) {
+        const btn = m.querySelector("#editor-save");
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        try {
+          const data = {};
+          let privatePassword = null;
+          schema.fields.forEach((f) => {
+            const id = `f-${f.key}`;
+            if (f.key === "privatePassword") {
+              privatePassword = m.querySelector(`#${id}`)?.value || null;
+              return;
+            }
+            if (f.type === "checkbox")
+              data[f.key] = m.querySelector(`#${id}`).checked;
+            else if (f.type === "images") {
+              try {
+                data[f.key] = JSON.parse(
+                  m.querySelector(`#${id}-data`).value || "[]",
+                );
+              } catch {
+                data[f.key] = [];
+              }
+            } else if (f.type === "tags")
+              data[f.key] = m
+                .querySelector(`#${id}`)
+                .value.split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+            else if (f.type === "number") {
+              const v = m.querySelector(`#${id}`).value;
+              data[f.key] = v === "" ? null : Number(v);
+            } else if (f.type === "image") {
+              const prev = m.querySelector(`#${id}-preview`);
+              const stored = prev?.dataset?.dataUrl;
+              if (stored) data[f.key] = stored;
+              else data[f.key] = m.querySelector(`#${id}`).value.trim();
+            } else if (f.type === "password") {
+              /* skip, handled above */
+            } else data[f.key] = m.querySelector(`#${id}`).value.trim();
+          });
+          if (data.url && !safeUrl(data.url)) throw new Error("URL ไม่ถูกต้อง");
+          if (
+            data.imageUrl &&
+            data.imageUrl.length > 0 &&
+            !safeUrl(data.imageUrl)
+          )
+            throw new Error("Image URL ไม่ถูกต้อง");
+
+          if (existingId) {
+            await updateDoc(col, existingId, data);
+            if (col === "digitalSystems" && privatePassword)
+              await savePrivatePassword(existingId, privatePassword);
+            if (col === "digitalSystems" && data.accessMode === "public")
+              await clearPrivatePassword(existingId);
+            toast("อัปเดตข้อมูลสำเร็จ", "success");
+          } else {
+            const doc = await addDoc(col, data);
+            if (col === "digitalSystems" && privatePassword)
+              await savePrivatePassword(doc.id, privatePassword);
+            if (
+              col === "digitalSystems" &&
+              data.accessMode === "private" &&
+              !privatePassword
+            ) {
+              toast(
+                "สร้างแล้ว — กรุณาตั้งรหัสผ่าน Private ในครั้งถัดไป",
+                "warn",
+                5000,
+              );
+            } else {
+              toast("เพิ่มข้อมูลสำเร็จ", "success");
+            }
+          }
+          m.remove();
+          await loadList(col);
+          await loadPublicData();
+        } catch (e) {
+          console.error(e);
+          toast(e.message || "บันทึกไม่สำเร็จ", "error", 5000);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Save";
+        }
+      }
+
+      async function deleteRecord(col, id) {
+        if (
+          !(await confirmDialog("ลบข้อมูลนี้? การลบย้อนกลับไม่ได้", "Delete"))
+        )
+          return;
+        try {
+          if (col === "digitalSystems") await clearPrivatePassword(id);
+          await deleteDoc(col, id);
+          toast("ลบข้อมูลสำเร็จ", "success");
+          await loadList(col);
+          await loadPublicData();
+        } catch (e) {
+          toast(e.message || "ลบไม่สำเร็จ", "error");
+        }
+      }
+
+      /* ============================================================
+   SETTINGS (password + backup + import)
+============================================================ */
+      function renderAdminSettings() {
+        $("#admin-main").innerHTML = `
+    <div class="admin-topbar"><div class="admin-title">ตั้งค่า <small>บัญชี & ข้อมูล</small></div></div>
+
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:16px"><i data-lucide="key" style="width:16px;height:16px;vertical-align:-3px;color:var(--accent);margin-right:6px"></i> เปลี่ยนรหัสผ่าน Admin</h3>
+      <form id="change-pw-form">
+        <div class="form-group"><label class="form-label">รหัสผ่านเดิม</label><input type="password" class="form-control" id="pw-old" required autocomplete="current-password"></div>
+        <div class="form-row"><div class="form-group"><label class="form-label">รหัสผ่านใหม่ (≥6 ตัว)</label><input type="password" class="form-control" id="pw-new" required minlength="6" autocomplete="new-password"></div><div class="form-group"><label class="form-label">ยืนยันรหัสผ่านใหม่</label><input type="password" class="form-control" id="pw-confirm" required minlength="6" autocomplete="new-password"></div></div>
+        <button type="submit" class="btn btn-primary">เปลี่ยนรหัสผ่าน</button>
+      </form>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3 style="font-size:16px;margin-bottom:16px"><i data-lucide="database" style="width:16px;height:16px;vertical-align:-3px;color:var(--accent);margin-right:6px"></i> Backup & Restore</h3>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px">ข้อมูลทั้งหมดเก็บใน IndexedDB ของเบราว์เซอร์นี้ ใช้ Backup เพื่อย้ายข้อมูลไปเครื่องอื่น</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" id="export-btn"><i data-lucide="download"></i> Export JSON</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer"><i data-lucide="upload"></i> Import JSON<input type="file" id="import-input" accept=".json" style="display:none"></label>
+        <button class="btn btn-danger btn-sm" id="wipe-btn"><i data-lucide="trash-2"></i> ล้างข้อมูลทั้งหมด</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3 style="font-size:16px;margin-bottom:16px"><i data-lucide="info" style="width:16px;height:16px;vertical-align:-3px;color:var(--accent);margin-right:6px"></i> Storage Info</h3>
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.8">Database: <code style="color:var(--accent)">IndexedDB · ket_identity_db</code><br>Session: <code style="color:var(--accent)">localStorage (8 ชั่วโมง)</code><br>รูปภาพ: <code style="color:var(--accent)">Base64 dataURL (บีบอัด ≤1280px)</code></p>
+      <button class="btn btn-danger btn-sm" id="settings-logout" style="margin-top:14px"><i data-lucide="log-out"></i> Logout</button>
+    </div>`;
+        lucide.createIcons({ root: $("#admin-main") });
+
+        $("#change-pw-form").onsubmit = async (e) => {
+          e.preventDefault();
+          const oldPw = $("#pw-old").value,
+            newPw = $("#pw-new").value,
+            confirm = $("#pw-confirm").value;
+          if (newPw !== confirm) {
+            toast("รหัสผ่านใหม่ไม่ตรงกัน", "error");
+            return;
+          }
+          try {
+            await changeAdminPassword(oldPw, newPw);
+            toast("เปลี่ยนรหัสผ่านสำเร็จ", "success");
+            e.target.reset();
+          } catch (err) {
+            toast(err.message, "error");
+          }
+        };
+
+        $("#export-btn").onclick = async () => {
+          try {
+            const dump = {};
+            for (const c of [
+              "profiles",
+              "education",
+              "experiences",
+              "skills",
+              "activities",
+              "projects",
+              "digitalSystems",
+              "contacts",
+            ]) {
+              dump[c] = await getAll(c);
+            }
+            dump._meta = {
+              exported: new Date().toISOString(),
+              version: 1,
+              source: "KET | DIGITAL IDENTITY",
+            };
+            const blob = new Blob([JSON.stringify(dump, null, 2)], {
+              type: "application/json",
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `ket-identity-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast("Export สำเร็จ", "success");
+          } catch (e) {
+            toast("Export ไม่สำเร็จ: " + e.message, "error");
+          }
+        };
+
+        $("#import-input").onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const data = JSON.parse(text);
+            if (
+              !(await confirmDialog(
+                "นำเข้าข้อมูลจะเพิ่ม/ทับข้อมูลปัจจุบัน ดำเนินการต่อ?",
+                "Import",
+              ))
+            ) {
+              e.target.value = "";
+              return;
+            }
+            let count = 0;
+            for (const c of [
+              "profiles",
+              "education",
+              "experiences",
+              "skills",
+              "activities",
+              "projects",
+              "digitalSystems",
+              "contacts",
+            ]) {
+              if (Array.isArray(data[c])) {
+                for (const doc of data[c]) {
+                  await dbOp(c, "readwrite", (s) => s.put(doc));
+                  count++;
+                }
+              }
+            }
+            toast(`นำเข้าสำเร็จ ${count} รายการ`, "success");
+            await loadPublicData();
+            if (SCHEMAS[currentAdminSection])
+              await loadList(currentAdminSection);
+            e.target.value = "";
+          } catch (err) {
+            toast("Import ไม่สำเร็จ: " + err.message, "error");
+          }
+        };
+
+        $("#wipe-btn").onclick = async () => {
+          if (
+            !(await confirmDialog(
+              "ลบข้อมูลทั้งหมด? ไม่สามารถกู้คืนได้",
+              "ลบทั้งหมด",
+            ))
+          )
+            return;
+          try {
+            for (const c of [
+              "profiles",
+              "education",
+              "experiences",
+              "skills",
+              "activities",
+              "projects",
+              "digitalSystems",
+              "contacts",
+              "_settings",
+            ]) {
+              await dbOp(c, "readwrite", (s) => s.clear());
+            }
+            toast("ล้างข้อมูลทั้งหมดสำเร็จ", "success");
+            await loadPublicData();
+            navigateAdmin("dashboard");
+          } catch (e) {
+            toast(e.message, "error");
+          }
+        };
+
+        $("#settings-logout").onclick = async () => {
+          if (await confirmDialog("ออกจากระบบ?", "Logout")) {
+            logoutAdmin();
+            currentAdmin = null;
+            location.hash = "#home";
+            toast("ออกจากระบบแล้ว", "success");
+          }
+        };
+      }
+
+      /* ============================================================
+   INIT
+============================================================ */
+      let currentAdminSection = "dashboard";
+      const _navigateAdmin = navigateAdmin;
+      navigateAdmin = (section) => {
+        currentAdminSection = section;
+        _navigateAdmin(section);
+      };
+
+      async function init() {
+        await ensureAdmin();
+        await loadPublicData();
+        // realtime refresh when data changes
+        [
+          "profiles",
+          "education",
+          "experiences",
+          "skills",
+          "activities",
+          "projects",
+          "digitalSystems",
+          "contacts",
+        ].forEach((c) => bus.on("data:" + c, loadPublicData));
+        route();
+        lucide.createIcons();
+        $("#footer-year").textContent = new Date().getFullYear();
+        observeReveals();
+        setTimeout(() => $("#app-loader").classList.add("hide"), 400);
+      }
+      init();
+    </script>
+  </body>
+</html>
