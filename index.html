@@ -1889,8 +1889,7 @@
               🔑
               <strong style="color: var(--accent)">ครั้งแรก:</strong> Username
               <code style="color: var(--accent)">ketsittipong</code> · Password
-              <code style="color: var(--accent)">0882340013ket</code><br />
-              <small>ระบบจะสร้างบัญชี Firebase Auth ให้อัตโนมัติ</small>
+              <code style="color: var(--accent)">0882340013ket</code>
             </div>
             <div class="form-group">
               <label class="form-label"
@@ -2086,7 +2085,7 @@
 
     <script type="module">
       /* ============================================================
-   FIREBASE IMPORTS
+   FIREBASE IMPORTS (ตัด Storage ออก)
 ============================================================ */
       import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
       import {
@@ -2109,12 +2108,6 @@
         updateDoc,
         deleteDoc,
       } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-      import {
-        getStorage,
-        ref as storageRef,
-        uploadBytesResumable,
-        getDownloadURL,
-      } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
 
       const firebaseConfig = {
         apiKey: "AIzaSyDlp-91yJCrTT3l_ZtgntObvUCI74Fh7_c",
@@ -2129,18 +2122,16 @@
       const fbApp = initializeApp(firebaseConfig);
       const fbAuth = getAuth(fbApp);
       const fbDb = getFirestore(fbApp);
-      const fbStorage = getStorage(fbApp);
       setPersistence(fbAuth, browserLocalPersistence).catch(() => {});
 
       /* ============================================================
-   HARDCODED PASSWORDS  ← CHANGE HERE
+   HARDCODED PASSWORDS
 ============================================================ */
       const AUTH_EMAIL_DOMAIN = "ket-digital.local";
       const ADMIN_EMAIL = `ketsittipong@${AUTH_EMAIL_DOMAIN}`;
-      const DEFAULT_ADMIN_PW = "0882340013ket"; // ⚠️ Admin password (hardcoded)
+      const DEFAULT_ADMIN_PW = "0882340013ket";
       const PRIVATE_SYSTEM_PASSWORDS = {
-        "*": "ket2024", // ⚠️ Default password for ALL private systems
-        // "My System Title": "custom-password",    // Optional per-system override
+        "*": "ket2024", // รหัสผ่านเริ่มต้นสำหรับ Private Systems
       };
 
       /* ============================================================
@@ -2240,19 +2231,8 @@
       }
 
       /* ============================================================
-   DATA LAYER — Firestore primary
+   DATA LAYER — Firestore
 ============================================================ */
-      const COLLECTIONS = [
-        "profiles",
-        "education",
-        "experiences",
-        "skills",
-        "activities",
-        "projects",
-        "digitalSystems",
-        "contacts",
-      ];
-
       async function getAll(col) {
         try {
           const snap = await getDocs(collection(fbDb, col));
@@ -2289,25 +2269,19 @@
       }
 
       /* ============================================================
-   IMAGE UPLOAD — Firebase Storage w/ Base64 fallback
+   IMAGE UPLOAD — บังคับเป็น Base64 100%
 ============================================================ */
       async function uploadImage(file) {
         if (!file) throw new Error("ไม่มีไฟล์");
         const ok = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
         if (!ok.includes(file.type)) throw new Error("เฉพาะ JPG/PNG/WEBP");
         if (file.size > 10 * 1024 * 1024) throw new Error("ไฟล์ใหญ่เกิน 10MB");
-        try {
-          const path = `uploads/${Date.now()}_${file.name.replace(/[^\w.\-]/g, "_")}`;
-          const ref = storageRef(fbStorage, path);
-          const snap = await uploadBytesResumable(ref, file);
-          return await getDownloadURL(snap.ref);
-        } catch (e) {
-          console.warn("Storage upload failed, fallback Base64:", e.code);
-        }
-        return await fileToDataUrl(file, 1280, 0.82);
+
+        // แปลงเป็น Base64 ทันที (บีบอัดไม่ให้เกิน 1MB เพื่อให้เซฟลง Firestore ได้)
+        return await fileToDataUrl(file, 1000, 0.75);
       }
 
-      function fileToDataUrl(file, maxW = 1280, quality = 0.82) {
+      function fileToDataUrl(file, maxW = 1000, quality = 0.75) {
         return new Promise((res, rej) => {
           const reader = new FileReader();
           reader.onload = () => {
@@ -2820,8 +2794,7 @@
 
       $("#private-submit").onclick = () => {
         const pwd = $("#private-password").value;
-        const err = $("#private-error"),
-          btn = $("#private-submit");
+        const err = $("#private-error");
         err.classList.remove("show");
         if (!pwd) {
           err.textContent = "กรุณากรอกรหัสผ่าน";
@@ -3122,9 +3095,6 @@
       /* ============================================================
    ADMIN SHELL
 ============================================================ */
-      let adminPage = "dashboard";
-      let adminData = {};
-
       function renderAdminShell() {
         const side = $("#admin-side");
         side.innerHTML = `
@@ -3155,21 +3125,9 @@
           location.hash = "#home";
           showPublic();
         };
-
-        // Mobile toggle
-        const main = $("#admin-main");
-        main.addEventListener(
-          "click",
-          (e) => {
-            if (e.target.closest("#admin-mobile-toggle"))
-              side.classList.toggle("open");
-          },
-          { once: true },
-        );
       }
 
       async function navigateAdmin(page) {
-        adminPage = page;
         $$(".admin-menu a").forEach((a) =>
           a.classList.toggle("active", a.dataset.page === page),
         );
@@ -3186,12 +3144,10 @@
 
       async function renderDashboard() {
         const main = $("#admin-main");
-        // Load all counts
         const counts = {};
         for (const col of Object.keys(SCHEMAS)) {
           try {
-            const rows = await getAll(col);
-            counts[col] = rows.length;
+            counts[col] = (await getAll(col)).length;
           } catch {
             counts[col] = 0;
           }
@@ -3215,13 +3171,6 @@
         </div>`,
         )
         .join("")}
-    </div>
-    <div class="card" style="margin-top:24px">
-      <h3 style="color:var(--accent);font-size:14px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.1em;">Quick Start</h3>
-      <p style="color:var(--muted);font-size:13.5px;line-height:1.8;">
-        เลือกเมนูด้านซ้ายเพื่อเริ่มจัดการข้อมูล — ทุกอย่างบันทึกลง Firestore ทันที<br/>
-        <strong style="color:var(--accent)">Profiles</strong> แนะนำให้กรอกก่อน (ใช้แสดงใน Hero section)
-      </p>
     </div>`;
         lucide.createIcons({ root: main });
       }
@@ -3231,11 +3180,9 @@
         const schema = SCHEMAS[key];
         const rows = await getAll(key);
         rows.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
-        adminData[key] = rows;
 
         const isSingle = !!schema.single;
         const canAdd = !isSingle || rows.length === 0;
-
         const columns = schema.fields
           .filter(
             (f) => !["textarea", "images", "password", "url"].includes(f.type),
@@ -3279,8 +3226,7 @@
           </tbody>
         </table>
       </div>`
-    }
-    <div id="admin-add-wrap" style="margin-top:16px"></div>`;
+    }`;
 
         lucide.createIcons({ root: main });
 
@@ -3373,12 +3319,12 @@
             if (!file) return;
             const key = input.dataset.uploadImage;
             try {
-              toast("กำลังอัปโหลด...", "info");
+              toast("กำลังประมวลผลรูปภาพ...", "info");
               const url = await uploadImage(file);
               form.querySelector(`input[data-field="${key}"]`).value = url;
               form.querySelector(`[data-preview="${key}"]`).innerHTML =
                 `<img src="${esc(url)}" class="img-preview"/>`;
-              toast("อัปโหลดสำเร็จ", "success");
+              toast("รูปภาพพร้อมบันทึก", "success");
             } catch (err) {
               toast(err.message, "error");
             }
@@ -3397,7 +3343,7 @@
             }
             for (const file of files) {
               try {
-                toast("กำลังอัปโหลด...", "info");
+                toast("กำลังประมวลผลรูปภาพ...", "info");
                 const url = await uploadImage(file);
                 urls.push(url);
               } catch (err) {
@@ -3408,7 +3354,7 @@
             form.querySelector(`[data-preview="${key}"]`).innerHTML = urls
               .map((u) => `<img src="${esc(u)}" class="img-preview"/>`)
               .join("");
-            toast("อัปโหลดสำเร็จ", "success");
+            toast("รูปภาพพร้อมบันทึก", "success");
           });
         });
       }
@@ -3456,7 +3402,7 @@
           }
           $("#item-modal").classList.add("hidden");
           await renderAdminList(key);
-          await loadPublicData(); // refresh public view too
+          await loadPublicData();
         } catch (err) {
           console.error(err);
           toast(
